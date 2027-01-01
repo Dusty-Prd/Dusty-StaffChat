@@ -1,0 +1,23 @@
+
+options:
+    prefix: &4&lSTAFF &7»
+    permission: dusty.staff
+
+on join:
+    loop all players:
+        if loop-player has permission "{@permission}":
+            send "{@prefix} &6%player% &ajoined the server." to loop-player
+
+on quit:
+    loop all players:
+        if loop-player has permission "{@permission}":
+            send "{@prefix} &6%player% &cleft the server." to loop-player
+
+command /sc <text>:
+    permission: dusty.staff
+    permission message: {@prefix} &cYou don't have permission to use this command.
+    usage: /sc <message>
+    trigger:
+        loop all players:
+            if loop-player has permission "{@permission}":
+                send "{@prefix} &f%player% &8» &7%arg-1%" to loop-player
